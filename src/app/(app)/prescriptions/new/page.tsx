@@ -15,29 +15,29 @@ const CLINICS = [
   { id: 'clinic3', name: 'د. أحمد أبو الوفا', image: '/clinics/clinic3/roshetta.png' },
 ]
 
-// Default field positions (from PDF parse)
+// Default field positions (from user saved layouts)
 const DEFAULT_LAYOUTS: Record<string, TemplateLayout> = {
   clinic1: {
-    patient_name:      { x: 30,  y: 44, w: 75,  h: 10, fontSize: 13, bold: true,  align: 'right' },
-    patient_age:       { x: 125, y: 44, w: 22,  h: 10, fontSize: 13, bold: true,  align: 'right' },
-    date:              { x: 167, y: 44, w: 36,  h: 10, fontSize: 12, bold: false, align: 'right' },
-    prescription_body: { x: 10,  y: 63, w: 185, h: 165, fontSize: 13, bold: false, align: 'right' },
-    notes:             { x: 10,  y: 248, w: 185, h: 20, fontSize: 11, bold: false, align: 'right' },
+    patient_name: { x: 31.586901763224176, y: 47.702770780856426, w: 69.7103274559194, h: 9.422944813373025, fontSize: 15, bold: false, align: "right" },
+    patient_age: { x: 126.95958323792078, y: 47.81096862834898, w: 15.510075566750631, h: 8.437142202885276, fontSize: 15, bold: false, align: "left" },
+    date: { x: 163.6610945729333, y: 48.52026562857796, w: 37.586901763224176, h: 7.6196473551637265, fontSize: 15, bold: false, align: "right" },
+    prescription_body: { x: 13.967254408060453, y: 80.72040302267003, w: 182.09068010075566, h: 118.97984886649873, fontSize: 15, bold: true, align: "left" },
+    notes: { x: 12.380352644836272, y: 204.095717884131, w: 183.4130982367758, h: 42.74559193954661, fontSize: 15, bold: true, align: "left" }
   },
   clinic2: {
-    patient_name:      { x: 30,  y: 44, w: 75,  h: 10, fontSize: 13, bold: true,  align: 'right' },
-    patient_age:       { x: 125, y: 44, w: 22,  h: 10, fontSize: 13, bold: true,  align: 'right' },
-    date:              { x: 167, y: 44, w: 36,  h: 10, fontSize: 12, bold: false, align: 'right' },
-    prescription_body: { x: 10,  y: 63, w: 185, h: 165, fontSize: 13, bold: false, align: 'right' },
-    notes:             { x: 10,  y: 248, w: 185, h: 20, fontSize: 11, bold: false, align: 'right' },
+    patient_name: { x: 30.961758644378293, y: 46.40439661094573, w: 67.06549118387909, h: 8.076482711243417, fontSize: 15, bold: false, align: "right" },
+    patient_age: { x: 121.87428440577055, y: 45.923517288756585, w: 22, h: 7.114724066865126, fontSize: 15, bold: false, align: "left" },
+    date: { x: 152.16807877261277, y: 46.45248454316464, w: 45.521410579345094, h: 7.427295626288071, fontSize: 15, bold: false, align: "right" },
+    prescription_body: { x: 16.656743760018323, y: 82.54774444698877, w: 178.60430501488437, h: 129.7034577513167, fontSize: 15, bold: true, align: "left" },
+    notes: { x: 17.213189832837188, y: 216.2619647355164, w: 178.26768948935197, h: 47.65056102587588, fontSize: 15, bold: true, align: "left" }
   },
   clinic3: {
-    patient_name:      { x: 30,  y: 44, w: 75,  h: 10, fontSize: 13, bold: true,  align: 'right' },
-    patient_age:       { x: 125, y: 44, w: 22,  h: 10, fontSize: 13, bold: true,  align: 'right' },
-    date:              { x: 167, y: 44, w: 36,  h: 10, fontSize: 12, bold: false, align: 'right' },
-    prescription_body: { x: 10,  y: 63, w: 185, h: 165, fontSize: 13, bold: false, align: 'right' },
-    notes:             { x: 10,  y: 248, w: 185, h: 20, fontSize: 11, bold: false, align: 'right' },
-  },
+    patient_name: { x: 29.75956033890543, y: 94.97320815204947, w: 60.333180673231055, h: 9.038241355621707, fontSize: 13, bold: false, align: "right" },
+    patient_age: { x: 116.58461186168995, y: 94.7327684909549, w: 22, h: 10, fontSize: 15, bold: false, align: "left" },
+    date: { x: 153.05449965651476, y: 94.73276849095488, w: 36, h: 10, fontSize: 15, bold: false, align: "left" },
+    prescription_body: { x: 10.240439661094573, y: 120.7055186626975, w: 187.6448362720403, h: 97.91733455461416, fontSize: 15, bold: true, align: "left" },
+    notes: { x: 10.721318983283718, y: 223.47515456835356, w: 187.6448362720403, h: 32.983741699106936, fontSize: 15, bold: true, align: "left" }
+  }
 }
 
 type FieldData = {
