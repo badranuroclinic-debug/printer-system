@@ -45,9 +45,13 @@ type FieldData = {
   prescription_body: string; notes: string
 }
 
-// Generate an English formatted date (e.g. 24/09/2026)
+// Generate spaced date (YYYY   MM      DD) for template alignment
 const getDefaultDate = () => {
-  return new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date())
+  const d = new Date()
+  const year = d.getFullYear()
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${year}   ${month}      ${day}`
 }
 
 const EMPTY: FieldData = {
