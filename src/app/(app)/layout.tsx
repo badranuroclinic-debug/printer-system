@@ -10,7 +10,7 @@ export default async function AppLayout({
 }) {
   const supabase = await createClient()
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://dummy.supabase.co'
 
   if (supabaseUrl === 'https://dummy.supabase.co') {
     return (
