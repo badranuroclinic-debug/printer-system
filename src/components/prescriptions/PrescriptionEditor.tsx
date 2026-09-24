@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useRef, useCallback, useEffect, type WheelEvent } from 'react'
-import { ZoomIn, ZoomOut, Maximize2, Move, Bold, AlignRight, AlignLeft } from 'lucide-react'
+import { ZoomIn, ZoomOut, Maximize2, Move, Bold, AlignRight, AlignLeft, Download, Upload } from 'lucide-react'
 
 // Physical A4 at 96 DPI
 const A4_W_PX = 794   // 210mm @ 96dpi
@@ -36,9 +36,11 @@ interface Props {
   onDataChange: (d: FieldData) => void
   onLayoutChange: (l: TemplateLayout) => void
   onSaveTemplate?: () => void
+  onExportTemplate?: () => void
+  onImportClick?: () => void
 }
 
-export default function PrescriptionEditor({ templateImageUrl, layout, data, onDataChange, onLayoutChange, onSaveTemplate }: Props) {
+export default function PrescriptionEditor({ templateImageUrl, layout, data, onDataChange, onLayoutChange, onSaveTemplate, onExportTemplate, onImportClick }: Props) {
   const [zoom, setZoom] = useState(0.4)
   const [arrangeMode, setArrangeMode] = useState(false)
   const [selectedKey, setSelectedKey] = useState<FieldKey | null>(null)
@@ -145,13 +147,37 @@ export default function PrescriptionEditor({ templateImageUrl, layout, data, onD
           {arrangeMode ? 'إلغاء الترتيب' : '⠿ ترتيب الحقول'}
         </button>
 
-        {arrangeMode && onSaveTemplate && (
-          <button
-            onClick={() => { onSaveTemplate(); setArrangeMode(false); setSelectedKey(null) }}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs font-semibold shadow-sm transition-all"
-          >
-            💾 حفظ القالب
-          </button>
+        {arrangeMode && (
+          <>
+            {onSaveTemplate && (
+              <button
+                onClick={() => { onSaveTemplate(); setArrangeMode(false); setSelectedKey(null) }}
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs font-semibold shadow-sm transition-all"
+              >
+                💾 حفظ القالب
+              </button>
+            )}
+            {onExportTemplate && (
+              <button
+                onClick={onExportTemplate}
+                title="تصدير القالب لجهازك"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-lg text-xs font-semibold shadow-sm transition-all"
+              >
+                <Download size={13} />
+                تصدير
+              </button>
+            )}
+            {onImportClick && (
+              <button
+                onClick={onImportClick}
+                title="استيراد قالب من جهازك"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-lg text-xs font-semibold shadow-sm transition-all"
+              >
+                <Upload size={13} />
+                استيراد
+              </button>
+            )}
+          </>
         )}
 
         <div className="w-px h-5 bg-slate-200 mx-1" />

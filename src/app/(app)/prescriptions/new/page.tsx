@@ -92,6 +92,33 @@ export default function NewPrescriptionPage() {
     setClinicData(p => ({ ...p, [clinicId]: EMPTY }))
   }
 
+  const handleExport = () => {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(layouts[clinicId], null, 2))
+    const a = document.createElement('a')
+    a.href = dataStr
+    a.download = `template_${clinicId}.json`
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+  }
+
+  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = (event) => {
+      try {
+        const layout = JSON.parse(event.target?.result as string)
+        handleLayoutChange(layout)
+        alert('تم استيراد القالب بنجاح!')
+      } catch (err) {
+        alert('ملف غير صالح')
+      }
+    }
+    reader.readAsText(file)
+    e.target.value = '' // Reset input
+  }
+
   return (
     <div className="h-full flex flex-col" dir="rtl">
       {/* Clinic selector bar */}
@@ -123,7 +150,14 @@ export default function NewPrescriptionPage() {
       </div>
 
       {/* Main Editor */}
-      <div className="flex-1 overflow-hidden">
+      <div className="flex-1 overflow-hidden relative">
+        <input 
+          type="file" 
+          id="import-template" 
+          accept=".json" 
+          className="hidden" 
+          onChange={handleImport} 
+        />
         <PrescriptionEditor
           templateImageUrl={clinic.image}
           layout={layouts[clinicId]}
@@ -133,6 +167,8 @@ export default function NewPrescriptionPage() {
           onSaveTemplate={() => {
             alert(`تم حفظ القالب بنجاح لـ ${clinic.name}.`)
           }}
+          onExportTemplate={handleExport}
+          onImportClick={() => document.getElementById('import-template')?.click()}
         />
       </div>
     </div>
