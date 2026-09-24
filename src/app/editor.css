@@ -1,0 +1,61 @@
+/* Prescription Editor - Professional styles */
+
+/* Scrollbar styling for the canvas area */
+.rx-canvas-wrapper::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.rx-canvas-wrapper::-webkit-scrollbar-track {
+  background: #334155;
+  border-radius: 4px;
+}
+.rx-canvas-wrapper::-webkit-scrollbar-thumb {
+  background: #64748b;
+  border-radius: 4px;
+}
+.rx-canvas-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Field input - no browser default styling */
+.rx-field-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  color: #000;
+  width: 100%;
+}
+.rx-field-input::placeholder {
+  color: #94a3b855;
+}
+.rx-field-textarea {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  color: #000;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  line-height: 1.5;
+}
+.rx-field-textarea::placeholder {
+  color: #94a3b855;
+}
+
+/* Smooth transitions for field borders */
+.rx-field-box {
+  transition: border-color 0.15s ease;
+}
+
+/* Zoom hint text */
+.zoom-hint {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
