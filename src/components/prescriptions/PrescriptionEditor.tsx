@@ -41,7 +41,7 @@ interface Props {
 }
 
 export default function PrescriptionEditor({ templateImageUrl, layout, data, onDataChange, onLayoutChange, onSaveTemplate, onExportTemplate, onImportClick }: Props) {
-  const [zoom, setZoom] = useState(0.4)
+  const [zoom, setZoom] = useState(1)
   const [arrangeMode, setArrangeMode] = useState(false)
   const [selectedKey, setSelectedKey] = useState<FieldKey | null>(null)
   const canvasRef = useRef<HTMLDivElement>(null)
